@@ -4,34 +4,36 @@ Welcome to the **AI Analytics Agent**! This guide will help you navigate the das
 
 ## 🧭 Dashboard Layout
 
-The application is divided into several key areas. Here is a visual map of the interface:
+The application is designed as a **Single-Page Live Dashboard**. Here is the layout:
 
 ```mermaid
 graph TD
     Root[Main Window]
 
     subgraph Sidebar [Left Sidebar]
-        Control1[Settings & Configuration]
-        Control2[Data Source Selection]
-        Control3[Simulate Events]
+        Config1[LLM & API Settings]
+        Config2[Data Connection]
+        Config3[Live Controls & Status]
+        Config4[Advanced Filters]
     end
 
     subgraph Main [Main Content Area]
-        Header[Key Metrics (KPIs)]
-        Tab1[Overview Tab]
-        Tab2[Predictions Tab]
-        Tab3[Segments Tab]
-        Chat[AI Assistant Panel]
+        Metrics[Key Metrics Row]
+        Chart1[Q4 Sales Forecast Chart]
+        Chart2[Live Revenue Monitor]
+        Feed[Live Event Feed]
+        Insights[AI Insights & Recommendations]
+        Chat[AI Agent Chat Interface]
     end
 
     Root --> Sidebar
     Root --> Main
-    Main --> Header
-    Header --> Tab1
-    Tab1 --> Chart1[Revenue & Growth Charts]
-    Tab2 --> Chart2[Forecast Models]
-    Tab3 --> Chart3[Customer Clusters]
-    Main --> Chat
+    Main --> Metrics
+    Metrics --> Chart1
+    Chart1 --> Chart2
+    Chart2 --> Feed
+    Feed --> Insights
+    Insights --> Chat
 ```
 
 ## 🟢 Key Features
@@ -66,14 +68,14 @@ Use the **Sidebar** to customize your view:
 
 | Setting | Description |
 | :--- | :--- |
-| **Data Source** | switch between `Demo Data` (simulated) or `Upload CSV` (your data). |
-| **Model Sensitivity** | Adjust how reactive the anomaly detection is (Low/Medium/High). |
-| **Refresh Rate** | Set how often the dashboard updates (in seconds). |
+| **Data Source** | Connect to `Redshift`, `Snowflake`, or `S3` (Simulation). |
+| **Live Controls** | Enable `Auto-Stream Data` and set refresh rate (1s - 30s). |
+| **Advanced Filters** | Filter by `Region` or set minimum `AI Confidence %`. |
 
 ## ❓ Frequently Asked Questions
 
-**Q: Can I upload my own data?**
-A: Yes! Select "Upload CSV" in the sidebar. Ensure your CSV has columns for `Date`, `Revenue`, and `Customers`.
+**Q: Can I connect my real Data Warehouse?**
+A: Yes! Select "Redshift" or "Snowflake" in the sidebar. (Note: This demo version uses simulated data for these connections).
 
 **Q: Is the data real?**
 A: By default, the app runs in "Simulation Mode" to demonstrate features. Integration with real databases requires custom setup.
